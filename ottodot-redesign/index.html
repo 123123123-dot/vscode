@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary Math & Science Tuition Singapore | Ottodot</title>
+  <meta name="description" content="Online Primary Math & Science tuition for P1–P6 in Singapore. Game-based learning via Roblox. As seen on CNA. Try a class for just $25!" />
+  <meta property="og:title" content="Primary Math & Science Tuition Singapore | Ottodot" />
+  <meta property="og:description" content="Online Primary Math & Science tuition for P1–P6 in Singapore. Game-based learning via Roblox. As seen on CNA. Try a class for just $25!" />
+  <meta property="og:url" content="https://www.ottodot.com" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #fff;
+      color: #111010;
+      -webkit-font-smoothing: antialiased;
+    }
+
+
+    /* ─── Color tokens ─── */
+    :root {
+      --green:  #43A047;
+      --green-light: #E8F5E9;
+      --orange: #F4A023;
+      --orange-light: #FFF8E1;
+      --red:    #E53935;
+      --red-light: #FFEBEE;
+      --blue:   #29B6F6;
+      --blue-light: #E1F5FE;
+      --ink:    #111010;
+      --muted:  #6B6B6B;
+      --border: rgba(17,16,16,0.08);
+      --bg-alt: #F7F7F7;
+    }
+
+    /* ─── Staggered reveal ─── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.26s; }
+    .d4 { transition-delay: 0.38s; }
+    .d5 { transition-delay: 0.52s; }
+
+    /* ─── Nav ─── */
+    .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; }
+    .nav-blur {
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 10px rgba(17,16,16,0.04);
+    }
+    .nav-inner {
+      max-width: 1380px; margin: 0 auto;
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .nav-logo img { height: 32px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ─── Dropdown ─── */
+    .nav-item { position: relative; }
+    .nav-item > a { display: flex; align-items: center; gap: 4px; }
+    .nav-item > a::after {
+      content: '';
+      display: inline-block;
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid currentColor;
+      transition: transform 0.18s ease;
+    }
+    .nav-item:hover > a::after { transform: rotate(180deg); }
+    .nav-dropdown {
+      position: absolute; top: 100%; left: 50%;
+      padding-top: 12px;
+      min-width: 200px; white-space: nowrap;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      transform: translateX(-50%) translateY(-4px);
+      z-index: 50;
+    }
+    .nav-dropdown-inner {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px;
+      box-shadow: 0 8px 24px rgba(17,16,16,0.10);
+    }
+    .nav-item:hover .nav-dropdown {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown a {
+      display: block; padding: 9px 14px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 500; color: var(--ink);
+    }
+    .nav-dropdown a:hover { background: var(--bg-alt); color: var(--ink); }
+    .btn-enquire {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--green); color: #fff;
+      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.88rem;
+      padding: 10px 20px; border-radius: 999px; border: none;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-enquire:hover { background: #388E3C; }
+    .btn-enquire:active { transform: scale(0.97) translateY(1px); }
+    /* ─── Burger button ─── */
+    .burger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 36px; height: 36px; background: none; border: none; cursor: pointer;
+      padding: 4px; border-radius: 8px; transition: background 0.15s;
+    }
+    .burger:hover { background: rgba(17,16,16,0.05); }
+    .burger span {
+      display: block; height: 2px; background: var(--ink); border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease;
+      transform-origin: center;
+    }
+    .burger span:nth-child(3) { width: 60%; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { width: 100%; transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── Mobile drawer ─── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; top: 0; z-index: 39;
+      background: #fff; padding: 0 24px 32px;
+      flex-direction: column;
+      transform: translateY(-100%);
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu-inner {
+      display: flex; flex-direction: column; gap: 4px;
+      margin-top: 80px; /* below nav */
+    }
+    .mobile-menu a {
+      font-size: 1.1rem; font-weight: 600; color: var(--ink);
+      text-decoration: none; padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s;
+    }
+    .mobile-menu a:hover { color: var(--green); }
+    .mob-nav-item { display: flex; flex-direction: column; }
+    .mob-nav-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 1.1rem; font-weight: 600; color: var(--ink);
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+      cursor: pointer; background: none; border-top: none; border-left: none; border-right: none;
+      font-family: 'Outfit', sans-serif; width: 100%; text-align: left;
+    }
+    .mob-nav-toggle::after {
+      content: '';
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .mob-nav-toggle.open::after { transform: rotate(180deg); }
+    .mob-nav-sub {
+      display: none; flex-direction: column; padding: 4px 0 4px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mob-nav-sub.open { display: flex; }
+    .mob-nav-sub a {
+      font-size: 0.95rem; font-weight: 500; color: var(--muted);
+      padding: 10px 0; border-bottom: none;
+    }
+    .mobile-menu .mobile-enquire {
+      margin-top: 20px; text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .mobile-menu { display: flex; }
+      .nav-enquire { padding: 8px 14px; font-size: 0.82rem; }
+    }
+
+    /* ─── Buttons ─── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green); color: #fff;
+      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem;
+      padding: 14px 28px; border-radius: 12px; border: none;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(67,160,71,0.3);
+      transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+    }
+    .btn-primary:hover { background: #388E3C; box-shadow: 0 6px 20px rgba(67,160,71,0.38); }
+    .btn-primary:active { transform: scale(0.97) translateY(1px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--ink);
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1rem;
+      padding: 13px 28px; border-radius: 12px;
+      border: 1.5px solid rgba(17,16,16,0.18);
+      cursor: pointer; text-decoration: none;
+      transition: border-color 0.18s, background 0.18s, transform 0.12s;
+    }
+    .btn-outline:hover { border-color: rgba(17,16,16,0.35); background: rgba(17,16,16,0.03); }
+    .btn-outline:active { transform: scale(0.97) translateY(1px); }
+
+    /* ─── Layout ─── */
+    .container { max-width: 1380px; margin: 0 auto; padding: 0 32px; }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+    .section-pad { padding: 60px 0; }
+    .section-pad-sm { padding: 40px 0; }
+    @media (max-width: 768px) { .section-pad { padding: 44px 0; } .section-pad-sm { padding: 28px 0; } }
+
+    /* ─── Typography ─── */
+    .display-xl {
+      font-size: clamp(2rem, 5.5vw, 4.4rem);
+      font-weight: 800; letter-spacing: -0.022em; line-height: 1.06;
+    }
+    .display-lg {
+      font-size: clamp(1.6rem, 3.8vw, 3.2rem);
+      font-weight: 800; letter-spacing: -0.018em; line-height: 1.1;
+    }
+    .display-md {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700; letter-spacing: -0.012em; line-height: 1.2;
+    }
+    .section-label {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 14px;
+    }
+    .body-lg { font-size: 1.1rem; font-weight: 400; line-height: 1.7; color: var(--muted); }
+    .body-md { font-size: 0.95rem; font-weight: 400; line-height: 1.65; color: var(--muted); }
+
+    /* ─── Hero ─── */
+    .hero-wrap {
+      min-height: 100dvh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 56px;
+      padding-top: 66px;
+    }
+    @media (max-width: 900px) {
+      .hero-wrap { grid-template-columns: 1fr; padding-top: 100px; gap: 32px; min-height: unset; padding-bottom: 48px; }
+      .hero-visual-col { order: -1; margin-top: 8px; }
+      /* Hide floating cards on mobile — they overflow the image */
+      .float-card { display: none; }
+      /* Give image room since cards are hidden */
+      .game-card { margin: 0 !important; }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-light); border: 1px solid rgba(67,160,71,0.2);
+      border-radius: 999px; padding: 5px 14px 5px 8px;
+      font-size: 0.78rem; font-weight: 700; color: var(--green);
+      margin-bottom: 22px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .hero-ctas { display: flex; align-items: center; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+
+    .hero-stats {
+      margin-top: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      padding-top: 28px; border-top: 1px solid var(--border);
+    }
+    @media (max-width: 560px) {
+      .hero-stats { gap: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+      .stat-div { display: none; }
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-num { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .stat-label { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    .stat-div { width: 1px; height: 36px; background: var(--border); }
+
+    /* ─── Hero visual ─── */
+    .hero-visual-col { position: relative; }
+    .game-card {
+      position: relative; border-radius: 24px; overflow: hidden;
+      aspect-ratio: 4/3; background: #0d1b2a;
+      box-shadow: 0 32px 72px -16px rgba(17,16,16,0.22), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    /* Floating cards around hero */
+    .float-card {
+      position: absolute; background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: 0 16px 36px -8px rgba(17,16,16,0.12);
+      display: flex; align-items: center; gap: 11px; padding: 13px 16px;
+      white-space: nowrap; will-change: transform;
+    }
+    .float-card-1 { bottom: -18px; left: -18px; animation: cardFloat 4s ease-in-out infinite; }
+    .float-card-2 { top: 18px; right: -18px; animation: cardFloat 4s ease-in-out infinite; animation-delay: 1s; }
+    .float-card-3 { animation: cardFloat 4s ease-in-out infinite; animation-delay: 2s; }
+    .float-card-4 { animation: cardFloat 4s ease-in-out infinite; animation-delay: 0.5s; }
+    .fc-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .fc-name { font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+    .fc-sub  { font-size: 0.68rem; font-weight: 500; color: var(--muted); }
+
+    /* ─── Marquee ─── */
+    .marquee-band {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 16px 0; overflow: hidden;
+    }
+    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; will-change: transform; }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 36px; font-size: 0.82rem; font-weight: 600;
+      color: var(--muted); white-space: nowrap;
+    }
+    .marquee-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ─── Feature cards ─── */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      margin-top: 36px;
+    }
+    @media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } }
+
+    .feat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px;
+      padding: 32px; position: relative; overflow: hidden;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .feat-card:hover { box-shadow: 0 8px 28px -6px rgba(17,16,16,0.09); border-color: rgba(17,16,16,0.13); }
+    .feat-card.dark { background: var(--ink); border-color: transparent; }
+    .feat-card.dark:hover { border-color: rgba(255,255,255,0.08); }
+
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+    }
+    .feat-title { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 8px; }
+    .feat-card.dark .feat-title { color: #fff; }
+    .feat-desc { font-size: 0.88rem; line-height: 1.65; color: var(--muted); max-width: 44ch; }
+    .feat-card.dark .feat-desc { color: rgba(255,255,255,0.5); }
+
+    /* Wide card variant */
+    .feat-card.wide { grid-column: span 2; }
+    @media (max-width: 768px) {
+      .feat-card.wide { grid-column: span 1; }
+      .feat-card.wide .inner-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* ─── Steps ─── */
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      margin-top: 36px;
+    }
+    @media (max-width: 768px) { .steps-row { grid-template-columns: 1fr; gap: 24px; } }
+
+    .step-item { position: relative; }
+    .step-num-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
+      color: #fff;
+    }
+    .step-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 8px; }
+    .step-desc { font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
+    .step-connector { display: none; }
+    .img-placeholder {
+      background: #F3F4F6;
+      border: 2px dashed #CBD5E1;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      color: #94A3B8;
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: 'Outfit', sans-serif;
+      min-height: 140px;
+      width: 100%;
+      text-align: center;
+      line-height: 1.4;
+      margin-top: 18px;
+    }
+
+    /* ─── Subjects ─── */
+    .subjects-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px;
+    }
+    @media (max-width: 768px) { .subjects-grid { grid-template-columns: 1fr; } }
+
+    .subject-card {
+      border-radius: 24px; padding: 40px; min-height: 300px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .subject-math { background: var(--ink); color: #fff; }
+    .subject-sci  { background: var(--bg-alt); border: 1px solid var(--border); color: var(--ink); }
+
+    .subject-pill {
+      display: inline-block; font-size: 0.68rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 5px; margin-bottom: 18px;
+    }
+    .subject-math .subject-pill { background: rgba(244,160,35,0.2); color: var(--orange); }
+    .subject-sci  .subject-pill { background: rgba(41,182,246,0.12); color: var(--blue); }
+
+    .subject-name { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+    .subject-levels { font-size: 0.8rem; font-weight: 500; opacity: 0.45; margin-top: 5px; }
+
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
+    .chip {
+      font-size: 0.72rem; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+    }
+    .subject-math .chip { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.65); }
+    .subject-sci  .chip { background: rgba(17,16,16,0.07); color: var(--muted); }
+
+    .subject-watermark {
+      position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+      font-size: 8rem; font-weight: 900; letter-spacing: -0.06em;
+      opacity: 0.07; pointer-events: none; user-select: none; line-height: 1;
+    }
+
+    /* ─── Pricing ─── */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-top: 36px; align-items: end;
+    }
+    @media (max-width: 900px)  { .pricing-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px)  { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .price-card {
+      border-radius: 20px; padding: 28px 24px;
+      border: 1.5px solid var(--border);
+      background: #fff; position: relative;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .price-card:hover { box-shadow: 0 8px 28px -6px rgba(17,16,16,0.08); border-color: rgba(17,16,16,0.15); }
+    .price-card.featured {
+      background: var(--ink); border-color: transparent;
+      padding-top: 42px;
+    }
+    .price-card.featured:hover { border-color: rgba(255,255,255,0.1); }
+
+    .price-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: #fff;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .price-plan { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .price-card.featured .price-plan { color: rgba(255,255,255,0.4); }
+    .price-amount { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+    .price-card.featured .price-amount { color: #fff; }
+    .price-amount sup { font-size: 1.2rem; vertical-align: super; font-weight: 700; }
+    .price-per { font-size: 0.78rem; font-weight: 500; color: var(--muted); margin-top: 4px; margin-bottom: 22px; }
+    .price-card.featured .price-per { color: rgba(255,255,255,0.4); }
+
+    .price-features { display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+    .pf { display: flex; align-items: flex-start; gap: 9px; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
+    .price-card.featured .pf { color: rgba(255,255,255,0.55); }
+    .pf-check { color: var(--green); flex-shrink: 0; display:flex; }
+    .price-card.featured .pf-check { color: #A5D6A7; }
+
+    /* ─── Testimonials ─── */
+    .testi-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px;
+    }
+    @media (max-width: 768px) { .testi-grid { grid-template-columns: 1fr; } }
+
+    .testi-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .testi-card:hover { box-shadow: 0 8px 24px -6px rgba(17,16,16,0.08); border-color: rgba(17,16,16,0.12); }
+    .testi-card.featured { background: var(--ink); border-color: transparent; grid-row: span 2; }
+    .testi-card.featured:hover { border-color: rgba(255,255,255,0.07); }
+
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .testi-star { color: #F9A825; font-size: 0.82rem; }
+
+    .testi-quote { font-size: 0.95rem; line-height: 1.7; color: var(--ink); }
+    .testi-card.featured .testi-quote { color: rgba(255,255,255,0.8); font-size: 1.05rem; }
+
+    .testi-author { display: flex; align-items: center; gap: 11px; margin-top: 22px; }
+    .testi-avatar {
+      width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800; color: #fff;
+    }
+    .testi-name   { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .testi-card.featured .testi-name { color: #fff; }
+    .testi-detail { font-size: 0.7rem; font-weight: 500; color: var(--muted); }
+    .testi-card.featured .testi-detail { color: rgba(255,255,255,0.35); }
+
+    /* ─── CTA band ─── */
+    .cta-band {
+      background: var(--ink); border-radius: 28px;
+      padding: 72px 64px; position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center;
+    }
+    @media (max-width: 768px) { .cta-band { grid-template-columns: 1fr; padding: 36px 24px; gap: 24px; } }
+    .cta-glow {
+      position: absolute; right: -80px; top: -80px;
+      width: 500px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(67,160,71,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(67,160,71,0.7); margin-bottom: 14px; }
+    .cta-title { font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-top: 12px; max-width: 48ch; }
+    .cta-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .cta-phone-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.45);
+      text-decoration: none; transition: color 0.18s;
+    }
+    .cta-phone-link:hover { color: rgba(255,255,255,0.75); }
+
+    .trial-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 32px; min-width: 220px; text-align: center;
+      position: relative; z-index: 1;
+    }
+    .trial-plan-lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 10px; }
+    .trial-price { font-size: 3.2rem; font-weight: 900; letter-spacing: -0.04em; color: #fff; line-height: 1; }
+    .trial-price sup { font-size: 1.2rem; vertical-align: super; font-weight: 700; }
+    .trial-once { font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.35); margin-top: 4px; margin-bottom: 22px; }
+    .trial-feat { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.5); margin-bottom: 7px; text-align: left; }
+    .trial-feat-check { color: #A5D6A7; }
+
+    /* ─── Footer ─── */
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      padding: 48px 0 32px; border-top: 1px solid var(--border);
+    }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+    @media (max-width: 560px)  { .footer-grid { grid-template-columns: 1fr; } }
+
+    .footer-desc { font-size: 0.85rem; line-height: 1.7; color: var(--muted); max-width: 34ch; margin-top: 10px; }
+    .footer-col-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 14px; }
+    .footer-links { display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a { font-size: 0.85rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.18s; }
+    .footer-links a:hover { color: var(--ink); }
+
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 20px 0; border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: rgba(17,16,16,0.3);
+    }
+    .footer-legal-links { display: flex; gap: 20px; }
+    .footer-legal-links a { font-size: 0.78rem; color: rgba(17,16,16,0.35); text-decoration: none; }
+    .footer-legal-links a:hover { color: var(--muted); }
+
+    /* ─── Section bg alt ─── */
+    .bg-alt { background: var(--bg-alt); }
+
+    /* ─── Divider ─── */
+    .divider { height: 1px; background: var(--border); }
+
+    /* ─── Keyframes ─── */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.45; transform: scale(0.82); }
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes progressIn {
+      from { width: 0 !important; }
+    }
+
+    /* ─── Progress bar ─── */
+    .prog-wrap { margin-top: 6px; height: 5px; background: rgba(17,16,16,0.08); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 99px; animation: progressIn 1s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+    /* ─── Accessibility ─── */
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; top: -100%; left: 20px; z-index: 100;
+      background: var(--green); color: #fff; padding: 8px 16px;
+      border-radius: 0 0 8px 8px; font-weight: 700; font-size: 0.85rem; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav class="site-nav">
+  <div class="nav-blur">
+    <div class="nav-inner">
+      <!-- Logo from Ottodot CDN; SVG fallback -->
+      <a href="/" aria-label="Ottodot home">
+        <img src="ottodot-logo.png"
+             alt="Ottodot"
+             style="height:16px;width:auto;display:block;" />
+      </a>
+
+      <div class="nav-links">
+        <div class="nav-item">
+          <a href="#classes">Classes</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="lower-primary-math.html">Lower Primary Math</a>
+              <a href="lower-primary-science.html">Lower Primary Science</a>
+              <a href="upper-primary-math.html">Upper Primary Math</a>
+              <a href="upper-primary-science.html">Upper Primary Science</a>
+              <a href="holiday-programmes.html">Holiday Programmes</a>
+              <a href="https://resource-hub.ottodot.com/" target="_blank" rel="noopener noreferrer">Resource Hub</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="https://www.ottodot.com/guides" target="_blank" rel="noopener noreferrer">Guides</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="class-guide.html">Class Guide</a>
+              <a href="students-guide.html">Student's Guide</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#subjects">Roblox Games</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="https://www.ottodot.com/science-games" target="_blank" rel="noopener noreferrer">Science Games</a>
+              <a href="https://www.ottodot.com/math-games" target="_blank" rel="noopener noreferrer">Math Games</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#testimonials">About Us</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="https://www.ottodot.com/our-mission" target="_blank" rel="noopener noreferrer">Our Mission</a>
+              <a href="#testimonials">Testimonials</a>
+            </div>
+          </div>
+        </div>
+        <a href="https://www.ottodot.com/blog" target="_blank" rel="noopener noreferrer">Blog</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="https://wa.me/6587532961" class="btn-enquire nav-enquire" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enquire
+        </a>
+
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-classes">Classes</button>
+      <div class="mob-nav-sub" id="mob-classes">
+        <a href="lower-primary-math.html" onclick="closeMenu()">Lower Primary Math</a>
+        <a href="lower-primary-science.html" onclick="closeMenu()">Lower Primary Science</a>
+        <a href="upper-primary-math.html" onclick="closeMenu()">Upper Primary Math</a>
+        <a href="upper-primary-science.html" onclick="closeMenu()">Upper Primary Science</a>
+        <a href="holiday-programmes.html" onclick="closeMenu()">Holiday Programmes</a>
+        <a href="https://resource-hub.ottodot.com/" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Resource Hub</a>
+      </div>
+    </div>
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-guides">Guides</button>
+      <div class="mob-nav-sub" id="mob-guides">
+        <a href="class-guide.html" onclick="closeMenu()">Class Guide</a>
+        <a href="students-guide.html" onclick="closeMenu()">Student's Guide</a>
+      </div>
+    </div>
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-roblox">Roblox Games</button>
+      <div class="mob-nav-sub" id="mob-roblox">
+        <a href="https://www.ottodot.com/science-games" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Science Games</a>
+        <a href="https://www.ottodot.com/math-games" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Math Games</a>
+      </div>
+    </div>
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-about">About Us</button>
+      <div class="mob-nav-sub" id="mob-about">
+        <a href="https://www.ottodot.com/our-mission" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Our Mission</a>
+        <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+      </div>
+    </div>
+    <a href="https://www.ottodot.com/blog" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Blog</a>
+    <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ HERO ════════════════════════════════ -->
+<main id="main">
+<section class="container">
+  <div class="hero-wrap">
+
+    <!-- Content -->
+    <div>
+      <div class="hero-eyebrow reveal">
+        <span class="pulse-dot"></span>
+        Now open for P1–P6 enrolment
+      </div>
+
+      <h1 class="display-xl reveal d1">
+        Learn Math &amp; Science<br />
+        through games<br />
+        your child loves.
+      </h1>
+
+      <p class="body-lg reveal d2" style="margin-top:20px;max-width:50ch;">
+        Singapore's only online tuition that blends MOE-aligned Math and Science lessons with interactive Roblox gameplay — for P1 to P6.
+      </p>
+
+      <div class="hero-ctas reveal d3">
+        <a href="#pricing" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Try a class — $25
+        </a>
+        <a href="#classes" class="btn-outline">View classes</a>
+      </div>
+
+      <div class="hero-stats reveal d4">
+        <div class="stat-item">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span class="stat-num">60%</span>
+          </div>
+          <span class="stat-label">of students improve</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="stat-num">P1–P6</span>
+          </div>
+          <span class="stat-label">All primary levels</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-item">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span class="stat-num">$25</span>
+          </div>
+          <span class="stat-label">Trial class</span>
+        </div>
+        <div class="stat-div"></div>
+      </div>
+    </div>
+
+    <!-- Visual -->
+    <div class="hero-visual-col reveal d2">
+      <div class="game-card" style="max-width:680px;margin-left:auto;">
+        <img src="ottodot-lobby.png" alt="Ottodot Roblox classroom lobby"
+             style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+
+      <!-- Bottom-left: student levelled up -->
+      <div class="float-card float-card-1">
+        <div class="fc-icon" style="background:var(--orange-light);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div>
+          <div class="fc-name">Reuben just levelled up</div>
+          <div class="fc-sub">Algebra — Level 5 cleared</div>
+        </div>
+      </div>
+
+      <!-- Top-right: next class -->
+      <div class="float-card float-card-2">
+        <div class="fc-icon" style="background:var(--green-light);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="fc-name">Next class</div>
+          <div class="fc-sub">Saturday 10:00 AM</div>
+        </div>
+      </div>
+
+      <!-- Bottom-right: score -->
+      <div class="float-card float-card-3" style="bottom:-18px;right:-18px;">
+        <div class="fc-icon" style="background:var(--blue-light);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div>
+          <div class="fc-name">850 XP this session</div>
+          <div class="fc-sub">Top of the class</div>
+        </div>
+      </div>
+
+      <!-- Top-left: live indicator -->
+      <div class="float-card float-card-4" style="top:-18px;left:20px;">
+        <div class="fc-icon" style="background:var(--red-light);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="fc-name">Class in session</div>
+          <div class="fc-sub">6 students online</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ MARQUEE ══════════════════════════════ -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>As seen on CNA</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>MOE Syllabus aligned</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Game-based learning via Roblox</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Math &amp; Science — P1 to P6</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>60% of students improved</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Certified teachers</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Trial class from $25</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>As seen on CNA</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>MOE Syllabus aligned</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Game-based learning via Roblox</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Math &amp; Science — P1 to P6</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>60% of students improved</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Certified teachers</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+    <span class="marquee-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Trial class from $25</span>
+    <span class="marquee-item" style="color:var(--border);">·</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ FEATURES ══════════════════════════════ -->
+<section class="section-pad" id="classes" aria-labelledby="feat-heading">
+  <div class="container">
+    <span class="section-label reveal">Why it works</span>
+    <h2 id="feat-heading" class="display-lg reveal d1" style="max-width:20ch;">
+      Engagement is a prerequisite to learning, not a luxury.
+    </h2>
+    <p class="body-lg reveal d2" style="max-width:54ch;margin-top:14px;">
+      Our classes boost science and math literacy through games and lessons that grow with your child.
+    </p>
+
+    <div class="features-grid">
+
+      <!-- Card 1: Dark — Spiral curriculum -->
+      <div class="feat-card dark wide reveal d1">
+        <div class="inner-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;">
+          <div>
+            <div class="feat-icon" style="background:rgba(244,160,35,0.15);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </div>
+            <h3 class="feat-title" style="font-size:1.25rem;">Spiral curriculum design</h3>
+            <p class="feat-desc">Singapore's MOE syllabus revisits key concepts over time at deeper levels — building strong foundations, better retention, and true understanding rather than rote memorisation. Our lessons and Roblox games follow the same spiral structure.</p>
+          </div>
+          <!-- Mini visual: topic progression -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.45);">P3 — Intro to Forces</span>
+                <span style="font-size:0.75rem;font-weight:700;color:var(--green);">Foundation</span>
+              </div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:65%;background:var(--green);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.45);">P4 — Applied Forces</span>
+                <span style="font-size:0.75rem;font-weight:700;color:var(--blue);">Building</span>
+              </div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:78%;background:var(--blue);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.45);">P5 — Energy &amp; Forces</span>
+                <span style="font-size:0.75rem;font-weight:700;color:var(--orange);">Mastery</span>
+              </div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:52%;background:var(--orange);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:0.75rem;font-weight:600;color:rgba(255,255,255,0.45);">P6 — PSLE Exam Ready</span>
+                <span style="font-size:0.75rem;font-weight:700;color:var(--red);">Advanced</span>
+              </div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:40%;background:var(--red);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Roblox learning -->
+      <div class="feat-card reveal d2">
+        <div class="feat-icon" style="background:var(--blue-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="feat-title">Roblox-based game learning</h3>
+        <p class="feat-desc">Students reinforce what they learn through quests, challenges, and problem-solving activities inside Roblox. This builds real understanding and confidence — not just memorisation. A different Roblox game for every topic covered.</p>
+        <div style="margin-top:20px;display:inline-flex;align-items:center;gap:7px;background:var(--blue-light);border-radius:8px;padding:7px 12px;">
+          <span style="font-size:0.72rem;font-weight:700;color:var(--blue);">20-minute game sessions per class</span>
+        </div>
+        <div class="img-placeholder">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Screenshot · Roblox game in class
+        </div>
+      </div>
+
+      <!-- Card 3: Small groups -->
+      <div class="feat-card reveal d3">
+        <div class="feat-icon" style="background:var(--green-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="feat-title">Small group, personalised support</h3>
+        <p class="feat-desc">Small group sizes with an engaging teacher mean each student gets more attention while still enjoying group learning. Your child is never lost in a crowd of 20.</p>
+        <div style="margin-top:20px;display:flex;gap:-6px;">
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--orange);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:800;color:#fff;z-index:4;">A</div>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--blue);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:800;color:#fff;margin-left:-8px;z-index:3;">J</div>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--green);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:800;color:#fff;margin-left:-8px;z-index:2;">K</div>
+          <div style="width:30px;height:30px;border-radius:50%;background:var(--red);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:800;color:#fff;margin-left:-8px;z-index:1;">M</div>
+          <div style="display:flex;align-items:center;margin-left:10px;font-size:0.75rem;font-weight:600;color:var(--muted);">+ 2 more max</div>
+        </div>
+        <div class="img-placeholder">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Photo · Small group class
+        </div>
+      </div>
+
+      <!-- Card 4: Certified teachers -->
+      <div class="feat-card reveal d4">
+        <div class="feat-icon" style="background:var(--orange-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h3 class="feat-title">Ottodot Certified Teachers</h3>
+        <p class="feat-desc">Classes are facilitated by Ottodot Certified Teachers who are specially trained to run both engaging and academically effective lessons. Every teacher is vetted, trained, and monitored for quality.</p>
+        <div class="img-placeholder">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Photo · Ottodot teacher
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ HOW IT WORKS ═════════════════════════ -->
+<section class="section-pad bg-alt" aria-labelledby="steps-heading">
+  <div class="container">
+    <span class="section-label reveal">How it works</span>
+    <h2 id="steps-heading" class="display-lg reveal d1" style="max-width:22ch;">
+      From sign-up to your child's first Roblox class.
+    </h2>
+
+    <div class="steps-row">
+      <div class="step-item reveal d1">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="step-num-badge" style="background:var(--green);margin-bottom:0;">01</div>
+        </div>
+        <div class="step-connector"></div>
+        <h3 class="step-title">Book a trial class</h3>
+        <p class="step-desc">Pick Math or Science, choose an available slot from our booking platform, and pay $25 to secure your child's spot. No contract, no auto-renewal.</p>
+        <div class="img-placeholder">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Screenshot · Booking page
+        </div>
+      </div>
+      <div class="step-item reveal d2">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="step-num-badge" style="background:var(--blue);margin-bottom:0;">02</div>
+        </div>
+        <div class="step-connector"></div>
+        <h3 class="step-title">Join via Roblox &amp; Google Meet</h3>
+        <p class="step-desc">Your child joins the class through Google Meet and logs into Roblox. The certified teacher is live in-game, guiding the session with a 20-minute Roblox game built into each lesson.</p>
+        <div class="img-placeholder">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Screenshot · Class in progress
+        </div>
+      </div>
+      <div class="step-item reveal d3">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="step-num-badge" style="background:var(--orange);margin-bottom:0;">03</div>
+        </div>
+        <h3 class="step-title">Track progress every week</h3>
+        <p class="step-desc">View your child's profile, schedule, and teacher comments on our booking platform. See exactly which topics were covered, what needs more work, and what to expect next.</p>
+        <div class="img-placeholder">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Screenshot · Progress dashboard
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SUBJECTS ═════════════════════════════ -->
+<section class="section-pad" id="subjects" aria-labelledby="subjects-heading">
+  <div class="container">
+    <span class="section-label reveal">Subjects</span>
+    <h2 id="subjects-heading" class="display-lg reveal d1" style="max-width:24ch;">
+      Two subjects. One platform. Every level covered.
+    </h2>
+
+    <div class="subjects-grid">
+      <!-- Math -->
+      <div class="subject-card subject-math reveal d1">
+        <div>
+          <div class="subject-pill">Mathematics</div>
+          <h3 class="subject-name">Primary<br />Mathematics</h3>
+          <p class="subject-levels">P2 through P6 · Lower &amp; Upper Primary</p>
+          <div class="topic-chips">
+            <span class="chip">Numbers &amp; Operations</span>
+            <span class="chip">Fractions</span>
+            <span class="chip">Ratios</span>
+            <span class="chip">Algebra</span>
+            <span class="chip">Word Problems</span>
+            <span class="chip">Geometry</span>
+            <span class="chip">Speed &amp; Distance</span>
+            <span class="chip">Data Analysis</span>
+          </div>
+        </div>
+        <div style="margin-top:28px;">
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:18px;">Build strong problem-solving skills through teacher-led lessons and interactive Roblox games, helping students practise exam strategies and prepare confidently for PSLE.</p>
+          <a href="#pricing" class="btn-primary" style="font-size:0.88rem;padding:11px 22px;">Book Math trial — $25</a>
+          <div class="img-placeholder" style="margin-top:20px;background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.35);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Screenshot · Math Roblox game
+          </div>
+        </div>
+        <div class="subject-watermark" aria-hidden="true">x²</div>
+      </div>
+
+      <!-- Science -->
+      <div class="subject-card subject-sci reveal d2">
+        <div>
+          <div class="subject-pill">Science</div>
+          <h3 class="subject-name" style="color:var(--ink);">Primary<br />Science</h3>
+          <p class="subject-levels" style="color:var(--muted);">P1 through P6 · Lower &amp; Upper Primary</p>
+          <div class="topic-chips">
+            <span class="chip">Living Things</span>
+            <span class="chip">Forces &amp; Motion</span>
+            <span class="chip">Energy</span>
+            <span class="chip">Heat Transfer</span>
+            <span class="chip">Ecosystems</span>
+            <span class="chip">Circulatory System</span>
+            <span class="chip">Matter &amp; Materials</span>
+            <span class="chip">Scientific Inquiry</span>
+          </div>
+        </div>
+        <div style="margin-top:28px;">
+          <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:18px;">Students interactively experience topics like heat transfer and the circulatory system through 20-minute Roblox game sessions — building real understanding and PSLE confidence.</p>
+          <a href="#pricing" class="btn-primary" style="font-size:0.88rem;padding:11px 22px;">Book Science trial — $25</a>
+          <div class="img-placeholder" style="margin-top:20px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Screenshot · Science Roblox game
+          </div>
+        </div>
+        <div class="subject-watermark" style="color:var(--ink);" aria-hidden="true">CO₂</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PRICING ══════════════════════════════ -->
+<section class="section-pad bg-alt" id="pricing" aria-labelledby="pricing-heading">
+  <div class="container">
+    <span class="section-label reveal">Pricing</span>
+    <h2 id="pricing-heading" class="display-lg reveal d1" style="max-width:22ch;">Simple plans. No hidden fees.</h2>
+    <p class="body-lg reveal d2" style="max-width:52ch;margin-top:12px;">Start with a single trial class. When your child is ready to continue, choose the plan that fits your family.</p>
+
+    <div class="pricing-grid">
+
+      <!-- Trial -->
+      <div class="price-card reveal d1">
+        <div class="price-plan">Trial</div>
+        <div class="price-amount"><sup>$</sup>25</div>
+        <div class="price-per">one-time · no contract</div>
+        <div class="price-features">
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>1 × 60-min live class</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Small group (max 6)</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Post-class report</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Full refund if cancelled</div>
+        </div>
+        <a href="https://wa.me/6587532961" class="btn-outline" style="width:100%;justify-content:center;font-size:0.88rem;padding:11px;" target="_blank" rel="noopener noreferrer">Book trial</a>
+      </div>
+
+      <!-- Quarterly (featured) -->
+      <div class="price-card featured reveal d2">
+        <div class="price-badge">Most popular</div>
+        <div class="price-plan">Quarterly</div>
+        <div class="price-amount" style="color:#fff;"><sup>$</sup>200</div>
+        <div class="price-per">/month · billed every 3 months</div>
+        <div class="price-features">
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Weekly online classes</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Full Roblox game library</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Topical revision notes</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Homework assignments</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Progress reports</div>
+        </div>
+        <a href="https://wa.me/6587532961" class="btn-primary" style="width:100%;justify-content:center;font-size:0.88rem;padding:11px;" target="_blank" rel="noopener noreferrer">Get started</a>
+      </div>
+
+      <!-- Annual -->
+      <div class="price-card reveal d3">
+        <div class="price-plan">Annual</div>
+        <div class="price-amount"><sup>$</sup>160</div>
+        <div class="price-per">/month · billed yearly</div>
+        <div class="price-features">
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Everything in Quarterly</div>
+          <div class="pf"><span class="pf-check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Save $480 vs quarterly</div>
+        </div>
+        <a href="https://wa.me/6587532961" class="btn-outline" style="width:100%;justify-content:center;font-size:0.88rem;padding:11px;" target="_blank" rel="noopener noreferrer">Get started</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TESTIMONIALS ════════════════════════ -->
+<section class="section-pad" id="testimonials" aria-labelledby="testi-heading">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+      <div>
+        <span class="section-label reveal">What parents say</span>
+        <h2 id="testi-heading" class="display-lg reveal d1" style="max-width:22ch;">Real results from Singapore families.</h2>
+      </div>
+      <div class="reveal" style="text-align:right;flex-shrink:0;">
+        <div style="font-size:2.8rem;font-weight:900;letter-spacing:-0.04em;color:var(--ink);">4.8<span style="font-size:1rem;font-weight:500;color:var(--muted);letter-spacing:0;"> / 5</span></div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">Based on 214 reviews</div>
+      </div>
+    </div>
+
+    <div class="testi-grid">
+
+      <!-- Featured -->
+      <div class="testi-card featured reveal d1">
+        <div class="testi-stars">
+          <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+          <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+        </div>
+        <p class="testi-quote">"My son used to dread math homework. After three months with Ottodot, he asks to log in on weekends. His P4 exam score went from 58 to 81 — but more importantly, he actually understands why the answers are what they are. That's what no other tuition centre gave us."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--orange);">L</div>
+          <div>
+            <div class="testi-name">Lily Phua</div>
+            <div class="testi-detail">Mother of P4 student · Bukit Timah</div>
+          </div>
+        </div>
+        <!-- Score improvement -->
+        <div style="margin-top:24px;border-top:1px solid rgba(255,255,255,0.07);padding-top:20px;display:flex;gap:24px;">
+          <div>
+            <div style="font-size:1.6rem;font-weight:800;letter-spacing:-0.03em;color:var(--red);">58</div>
+            <div style="font-size:0.68rem;font-weight:500;color:rgba(255,255,255,0.28);margin-top:2px;">Before</div>
+          </div>
+          <div style="display:flex;align-items:center;color:rgba(255,255,255,0.15);font-size:1.2rem;">→</div>
+          <div>
+            <div style="font-size:1.6rem;font-weight:800;letter-spacing:-0.03em;color:var(--green);">81</div>
+            <div style="font-size:0.68rem;font-weight:500;color:rgba(255,255,255,0.28);margin-top:2px;">After 3 months</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="testi-card reveal d2">
+        <div class="testi-stars">
+          <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+          <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+        </div>
+        <p class="testi-quote">"I was sceptical about learning through a game. But the teacher showed me exactly how each Roblox challenge ties back to the P5 science syllabus. My daughter got it immediately — the class structure is genuinely clever."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--blue);">N</div>
+          <div>
+            <div class="testi-name">Nadia Ramli</div>
+            <div class="testi-detail">Mother of P5 student · Tampines</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="testi-card reveal d3">
+        <div class="testi-stars">
+          <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+          <span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span><span class="testi-star">&#9733;</span>
+        </div>
+        <p class="testi-quote">"The small group size makes a real difference. The teacher noticed my son losing confidence on fraction problems and adjusted the session on the spot. You don't get that at a centre with 20 kids in the room."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--green);">K</div>
+          <div>
+            <div class="testi-name">Kenneth Wee</div>
+            <div class="testi-detail">Father of P3 student · Jurong West</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CTA BAND ══════════════════════════════ -->
+<section class="section-pad">
+  <div class="container" id="trial" aria-labelledby="cta-heading">
+    <div class="cta-band reveal">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div style="position:relative;z-index:1;">
+        <div class="cta-label">Start today</div>
+        <h2 id="cta-heading" class="cta-title">
+          We strive to revive the<br />curious spark in every child.
+        </h2>
+        <p class="cta-sub">One trial class is all it takes. If your child doesn't enjoy it, you walk away. No commitment, no pressure.</p>
+        <div class="cta-actions">
+          <a href="https://wa.me/6587532961" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enquire on WhatsApp
+          </a>
+          <a href="tel:87532961" class="cta-phone-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12.1 19.79 19.79 0 0 1 1.61 3.56 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            8753 2961
+          </a>
+        </div>
+      </div>
+
+      <!-- Trial price card -->
+      <div class="trial-box" style="position:relative;z-index:1;">
+        <div class="trial-plan-lbl">Trial class</div>
+        <div class="trial-price"><sup>$</sup>25</div>
+        <div class="trial-once">one session · no contract</div>
+        <div style="margin-bottom:22px;">
+          <div class="trial-feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A5D6A7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 60-minute live class</div>
+          <div class="trial-feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A5D6A7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Small group (max 6 students)</div>
+          <div class="trial-feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A5D6A7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Roblox game session included</div>
+          <div class="trial-feat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A5D6A7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Post-class teacher comments</div>
+        </div>
+        <a href="https://wa.me/6587532961" class="btn-primary" style="width:100%;justify-content:center;" target="_blank" rel="noopener noreferrer">Book now</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══════════════════════════════ FOOTER ════════════════════════════════ -->
+<footer style="background:var(--bg-alt);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <img src="ottodot-logo.png" alt="Ottodot" style="height:28px;width:auto;" />
+        <p class="footer-desc">Online primary Math and Science tuition for Singapore students P1–P6. Game-based learning through Roblox. As seen on CNA.</p>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:8px;">
+          <a href="tel:87532961" style="font-size:0.82rem;font-weight:600;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12.1 19.79 19.79 0 0 1 1.61 3.56 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            8753 2961
+          </a>
+          <span style="color:var(--border);">·</span>
+          <a href="mailto:info@ottodot.com" style="font-size:0.82rem;font-weight:600;color:var(--muted);text-decoration:none;">info@ottodot.com</a>
+        </div>
+      </div>
+      <!-- Classes -->
+      <div>
+        <div class="footer-col-title">Classes</div>
+        <nav class="footer-links" aria-label="Classes">
+          <a href="https://www.ottodot.com/math-classes">Math Classes</a>
+          <a href="https://www.ottodot.com/science-classes">Science Classes</a>
+          <a href="pricing.html">Pricing Plans</a>
+          <a href="https://www.ottodot.com/class-guide">Class Guide</a>
+        </nav>
+      </div>
+      <!-- Learn -->
+      <div>
+        <div class="footer-col-title">Learn</div>
+        <nav class="footer-links" aria-label="Learn">
+          <a href="https://www.ottodot.com/about-us">About Us</a>
+          <a href="https://www.ottodot.com/teach">Teach with Us</a>
+          <a href="https://labs.ottodot.com">Ottodot Labs</a>
+          <a href="holiday-programmes.html">Holiday Programmes</a>
+        </nav>
+      </div>
+      <!-- Games -->
+      <div>
+        <div class="footer-col-title">Roblox</div>
+        <nav class="footer-links" aria-label="Roblox">
+          <a href="https://www.ottodot.com/science-competitions">Science Competitions</a>
+          <a href="https://www.ottodot.com/roblox-games">Roblox Games</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2024 Ottodot Pte Ltd. All rights reserved. Singapore.</span>
+      <div class="footer-legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── Staggered scroll reveal ───
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── Animate progress bars on entry ───
+  const progObserver = new IntersectionObserver(
+    (entries) => entries.forEach(e => {
+      if (e.isIntersecting) {
+        const fill = e.target;
+        const w = fill.style.width;
+        fill.style.width = '0%';
+        requestAnimationFrame(() => setTimeout(() => { fill.style.width = w; }, 150));
+        progObserver.unobserve(fill);
+      }
+    }),
+    { threshold: 0.6 }
+  );
+  document.querySelectorAll('.prog-fill').forEach(el => progObserver.observe(el));
+
+  // ─── Burger menu ───
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+    mobileMenu.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  function closeMenu() {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+    mobileMenu.setAttribute('aria-hidden', true);
+    document.body.style.overflow = '';
+  }
+
+  // Mobile accordion toggles
+  document.querySelectorAll('.mob-nav-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      const isOpen = target.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+    });
+  });
+
+  // ─── Smooth anchor scroll ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
