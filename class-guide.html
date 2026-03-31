@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Guide — How to Access Your Ottodot Classes | Ottodot</title>
+  <meta name="description" content="Step-by-step guide for parents on how to use Classcard to access Ottodot online classes, check your schedule, join Google Meet, and manage homework and billing." />
+  <meta property="og:title" content="Class Guide | Ottodot" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: #fff; color: #111010; -webkit-font-smoothing: antialiased; }
+
+    :root {
+      --green: #43A047; --green-light: #E8F5E9;
+      --orange: #F4A023; --orange-light: #FFF8E1;
+      --red: #E53935; --red-light: #FFEBEE;
+      --blue: #29B6F6; --blue-light: #E1F5FE;
+      
+      --ink: #111010; --muted: #6B6B6B;
+      --border: rgba(17,16,16,0.08); --bg-alt: #F7F7F7;
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.16s; } .d3 { transition-delay: 0.26s; } .d4 { transition-delay: 0.38s; }
+
+    /* Nav */
+    .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; }
+    .nav-blur { background: rgba(255,255,255,0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); box-shadow: 0 1px 10px rgba(17,16,16,0.04); }
+    .nav-inner { max-width: 1380px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.18s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-item { position: relative; }
+    .nav-item > a { display: flex; align-items: center; gap: 4px; }
+    .nav-item > a::after { content: ''; display: inline-block; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid currentColor; transition: transform 0.18s ease; }
+    .nav-item:hover > a::after { transform: rotate(180deg); }
+    .nav-dropdown { position: absolute; top: 100%; left: 50%; padding-top: 12px; min-width: 200px; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; transform: translateX(-50%) translateY(-4px); z-index: 50; }
+    .nav-dropdown-inner { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; box-shadow: 0 8px 24px rgba(17,16,16,0.10); }
+    .nav-item:hover .nav-dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .nav-dropdown a { display: block; padding: 9px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+    .nav-dropdown a:hover { background: var(--bg-alt); color: var(--ink); }
+    .btn-enquire { display: inline-flex; align-items: center; gap: 7px; background: var(--green); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.88rem; padding: 10px 20px; border-radius: 999px; border: none; cursor: pointer; text-decoration: none; transition: background 0.18s ease; white-space: nowrap; }
+    .btn-enquire:hover { background: #388E3C; }
+    .burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 36px; height: 36px; background: none; border: none; cursor: pointer; padding: 4px; border-radius: 8px; transition: background 0.15s; }
+    .burger:hover { background: rgba(17,16,16,0.05); }
+    .burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease; transform-origin: center; }
+    .burger span:nth-child(3) { width: 60%; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { width: 100%; transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; inset: 0; top: 0; z-index: 39; background: #fff; padding: 0 24px 32px; flex-direction: column; transform: translateY(-100%); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu-inner { display: flex; flex-direction: column; gap: 4px; margin-top: 80px; }
+    .mobile-menu a { font-size: 1.1rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--border); transition: color 0.15s; }
+    .mobile-menu a:hover { color: var(--green); }
+    .mob-nav-item { display: flex; flex-direction: column; }
+    .mob-nav-toggle { display: flex; align-items: center; justify-content: space-between; font-size: 1.1rem; font-weight: 600; color: var(--ink); padding: 14px 0; border-bottom: 1px solid var(--border); cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; font-family: 'Outfit', sans-serif; width: 100%; text-align: left; }
+    .mob-nav-toggle::after { content: ''; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--muted); transition: transform 0.2s ease; flex-shrink: 0; }
+    .mob-nav-toggle.open::after { transform: rotate(180deg); }
+    .mob-nav-sub { display: none; flex-direction: column; padding: 4px 0 4px 16px; border-bottom: 1px solid var(--border); }
+    .mob-nav-sub.open { display: flex; }
+    .mob-nav-sub a { font-size: 0.95rem; font-weight: 500; color: var(--muted); padding: 10px 0; border-bottom: none; }
+    @media (max-width: 900px) { .nav-links { display: none; } .burger { display: flex; } .mobile-menu { display: flex; } .nav-enquire { padding: 8px 14px; font-size: 0.82rem; } }
+
+    /* Buttons */
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1rem; padding: 14px 28px; border-radius: 12px; border: none; cursor: pointer; text-decoration: none; box-shadow: 0 4px 16px rgba(67,160,71,0.28); transition: background 0.18s, box-shadow 0.18s; }
+    .btn-primary:hover { background: #6d28d9; box-shadow: 0 6px 20px rgba(67,160,71,0.36); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1rem; padding: 13px 28px; border-radius: 12px; border: 1.5px solid rgba(17,16,16,0.18); cursor: pointer; text-decoration: none; transition: border-color 0.18s, background 0.18s; }
+    .btn-outline:hover { border-color: rgba(17,16,16,0.35); background: rgba(17,16,16,0.03); }
+
+    /* Layout */
+    .container { max-width: 1380px; margin: 0 auto; padding: 0 32px; }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+    .section-pad { padding: 60px 0; }
+    @media (max-width: 768px) { .section-pad { padding: 44px 0; } }
+    .bg-alt { background: var(--bg-alt); }
+
+    /* Typography */
+    .display-xl { font-size: clamp(2rem, 5.5vw, 4.4rem); font-weight: 800; letter-spacing: -0.022em; line-height: 1.06; }
+    .display-lg { font-size: clamp(1.6rem, 3.8vw, 3.2rem); font-weight: 800; letter-spacing: -0.018em; line-height: 1.1; }
+    .section-label { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .body-lg { font-size: 1.1rem; font-weight: 400; line-height: 1.7; color: var(--muted); }
+
+    /* Breadcrumb */
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600; color: var(--muted); padding-top: 90px; padding-bottom: 28px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .breadcrumb a:hover { color: var(--ink); }
+    .breadcrumb-sep { opacity: 0.35; }
+
+    /* Page-header hero */
+    /* Guide hero — two-column layout */
+    .guide-hero-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 56px 0 60px; }
+    @media (max-width: 860px) { .guide-hero-wrap { grid-template-columns: 1fr; gap: 32px; padding: 28px 0 40px; } }
+    .guide-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(67,160,71,0.1); color: var(--green); border-radius: 999px; padding: 5px 14px 5px 10px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 20px; }
+    .guide-hero-wrap h1 { max-width: 16ch; }
+    .guide-hero-wrap .body-lg { margin-top: 16px; max-width: 48ch; }
+    .hero-ctas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .guide-toc-card { background: #fff; border-radius: 20px; border: 1px solid rgba(67,160,71,0.14); padding: 28px; box-shadow: 0 8px 32px rgba(67,160,71,0.08); }
+    .guide-toc-heading { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .guide-toc-list { list-style: none; display: flex; flex-direction: column; }
+    .guide-toc-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+    .guide-toc-item:last-child { border-bottom: none; }
+    .guide-toc-num { width: 28px; height: 28px; border-radius: 8px; background: rgba(67,160,71,0.1); color: var(--green); font-size: 0.72rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .guide-toc-text { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+
+    /* Guide steps */
+    .guide-steps { display: flex; flex-direction: column; gap: 0; margin-top: 48px; }
+    .guide-step { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .guide-step:last-child { border-bottom: none; }
+    .guide-step.flip .guide-step-visual { order: -1; }
+    @media (max-width: 860px) {
+      .guide-step { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
+      .guide-step.flip .guide-step-visual { order: 0; }
+    }
+    .step-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .step-num-badge { width: 32px; height: 32px; border-radius: 10px; background: rgba(67,160,71,0.1); color: var(--green); font-size: 0.78rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-label-txt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .guide-step h3 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; margin-bottom: 14px; color: var(--ink); }
+    .guide-step p { font-size: 1rem; line-height: 1.7; color: var(--muted); }
+    .guide-step ul { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+    .guide-step ul li { font-size: 0.9rem; font-weight: 500; color: var(--muted); display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; }
+    .guide-step ul li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 6px; }
+
+    /* Browser-frame mockups */
+    .guide-screen { border-radius: 14px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 8px 32px rgba(17,16,16,0.10); background: #fff; }
+    .gs-bar { background: #F3F4F6; padding: 10px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .gs-dots { display: flex; gap: 5px; }
+    .gs-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .gs-dots span:nth-child(1) { background: #FF5F57; }
+    .gs-dots span:nth-child(2) { background: #FFBD2E; }
+    .gs-dots span:nth-child(3) { background: #28CA41; }
+    .gs-address { font-size: 0.73rem; font-weight: 500; color: #9CA3AF; background: #E5E7EB; border-radius: 6px; padding: 3px 12px; flex: 1; max-width: 220px; text-align: center; }
+    .gs-body { padding: 20px; }
+    .mock-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 8px; }
+    .mock-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .mock-name { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .mock-pin-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(67,160,71,0.08); color: var(--green); border-radius: 999px; padding: 4px 12px; font-size: 0.75rem; font-weight: 700; margin-top: 8px; }
+    .mock-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .mock-row:last-child { border-bottom: none; }
+    .mock-row-text { font-size: 0.82rem; color: var(--ink); font-weight: 500; }
+    .mock-row-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .mock-btn-blue { font-size: 0.72rem; font-weight: 700; background: #1a73e8; color: #fff; border-radius: 6px; padding: 5px 12px; display: inline-block; }
+    .mock-tab-bar { display: flex; gap: 2px; margin-bottom: 14px; }
+    .mock-tab { font-size: 0.72rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; color: var(--muted); }
+    .mock-tab.active { background: rgba(67,160,71,0.1); color: var(--green); }
+    .mock-hw-item { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .mock-hw-item:last-child { border-bottom: none; }
+    .mock-hw-icon { width: 28px; height: 28px; border-radius: 7px; background: rgba(67,160,71,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mock-hw-title { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+    .mock-hw-sub { font-size: 0.68rem; color: var(--muted); }
+    .mock-stat-row { display: flex; gap: 10px; }
+    .mock-stat-box { flex: 1; background: var(--bg-alt); border-radius: 8px; padding: 10px; text-align: center; }
+    .mock-stat-num { font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+    .mock-stat-lbl { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+
+    /* Footer */
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding: 56px 0 40px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; padding: 40px 0 28px; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-desc { font-size: 0.85rem; line-height: 1.65; color: var(--muted); margin-top: 14px; max-width: 280px; }
+    .footer-col-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 14px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.88rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-bottom { border-top: 1px solid var(--border); padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+    .footer-legal-links { display: flex; gap: 20px; }
+    .footer-legal-links a { color: var(--muted); text-decoration: none; }
+    .footer-legal-links a:hover { color: var(--ink); }
+
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .skip-link { position: absolute; top: -100%; left: 20px; z-index: 100; background: var(--green); color: #fff; padding: 8px 16px; border-radius: 0 0 8px 8px; font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+
+    .img-placeholder {
+      background: #F3F4F6;
+      border: 2px dashed #CBD5E1;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      color: #94A3B8;
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: 'Outfit', sans-serif;
+      min-height: 170px;
+      width: 100%;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .img-placeholder svg { flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-blur">
+    <div class="nav-inner">
+      <a href="index.html" aria-label="Ottodot home">
+        <img src="ottodot-logo.png" alt="Ottodot" style="height:16px;width:auto;display:block;" />
+      </a>
+      <div class="nav-links">
+        <div class="nav-item">
+          <a href="index.html#classes">Classes</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="lower-primary-math.html">Lower Primary Math</a>
+              <a href="lower-primary-science.html">Lower Primary Science</a>
+              <a href="upper-primary-math.html">Upper Primary Math</a>
+              <a href="upper-primary-science.html">Upper Primary Science</a>
+              <a href="holiday-programmes.html">Holiday Programmes</a>
+              <a href="https://resource-hub.ottodot.com/" target="_blank" rel="noopener noreferrer">Resource Hub</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="#">Guides</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="class-guide.html">Class Guide</a>
+              <a href="students-guide.html">Student's Guide</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="index.html#subjects">Roblox Games</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="https://www.ottodot.com/science-games" target="_blank" rel="noopener noreferrer">Science Games</a>
+              <a href="https://www.ottodot.com/math-games" target="_blank" rel="noopener noreferrer">Math Games</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="index.html#testimonials">About Us</a>
+          <div class="nav-dropdown">
+            <div class="nav-dropdown-inner">
+              <a href="https://www.ottodot.com/our-mission" target="_blank" rel="noopener noreferrer">Our Mission</a>
+              <a href="index.html#testimonials">Testimonials</a>
+            </div>
+          </div>
+        </div>
+        <a href="https://www.ottodot.com/blog" target="_blank" rel="noopener noreferrer">Blog</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="https://wa.me/6587532961" class="btn-enquire nav-enquire" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enquire
+        </a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-classes">Classes</button>
+      <div class="mob-nav-sub" id="mob-classes">
+        <a href="lower-primary-math.html" onclick="closeMenu()">Lower Primary Math</a>
+        <a href="lower-primary-science.html" onclick="closeMenu()">Lower Primary Science</a>
+        <a href="upper-primary-math.html" onclick="closeMenu()">Upper Primary Math</a>
+        <a href="upper-primary-science.html" onclick="closeMenu()">Upper Primary Science</a>
+        <a href="holiday-programmes.html" onclick="closeMenu()">Holiday Programmes</a>
+        <a href="https://resource-hub.ottodot.com/" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Resource Hub</a>
+      </div>
+    </div>
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-guides">Guides</button>
+      <div class="mob-nav-sub" id="mob-guides">
+        <a href="class-guide.html" onclick="closeMenu()">Class Guide</a>
+        <a href="students-guide.html" onclick="closeMenu()">Student's Guide</a>
+      </div>
+    </div>
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-roblox">Roblox Games</button>
+      <div class="mob-nav-sub" id="mob-roblox">
+        <a href="https://www.ottodot.com/science-games" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Science Games</a>
+        <a href="https://www.ottodot.com/math-games" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Math Games</a>
+      </div>
+    </div>
+    <div class="mob-nav-item">
+      <button class="mob-nav-toggle" data-target="mob-about">About Us</button>
+      <div class="mob-nav-sub" id="mob-about">
+        <a href="https://www.ottodot.com/our-mission" target="_blank" rel="noopener noreferrer" onclick="closeMenu()">Our Mission</a>
+        <a href="index.html#testimonials" onclick="closeMenu()">Testimonials</a>
+      </div>
+    </div>
+    <a href="https://www.ottodot.com/blog" target="_blank" rel="noopener noreferrer">Blog</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section style="border-bottom:1px solid var(--border);">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span style="color:var(--green);font-weight:700;">Class Guide</span>
+    </nav>
+    <div class="guide-hero-wrap">
+
+      <!-- Left: text -->
+      <div>
+        <div class="guide-eyebrow reveal">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          For Parents &amp; Guardians
+        </div>
+        <h1 class="display-xl reveal d1">
+          Your guide to<br />Ottodot classes
+        </h1>
+        <p class="body-lg reveal d2">
+          All lessons run online through Classcard and Google Meet. This guide covers everything &mdash; from finding your class link to submitting homework and checking billing.
+        </p>
+        <div class="hero-ctas reveal d3">
+          <a href="https://wa.me/6587532961" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Message us on WhatsApp
+          </a>
+          <a href="students-guide.html" class="btn-outline">Student's Guide &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Right: table of contents -->
+      <div class="reveal d2">
+        <div class="guide-toc-card">
+          <div class="guide-toc-heading">What's in this guide</div>
+          <ul class="guide-toc-list">
+            <li class="guide-toc-item">
+              <span class="guide-toc-num">01</span>
+              <span class="guide-toc-text">Finding your Member Pin</span>
+            </li>
+            <li class="guide-toc-item">
+              <span class="guide-toc-num">02</span>
+              <span class="guide-toc-text">Checking your class schedule</span>
+            </li>
+            <li class="guide-toc-item">
+              <span class="guide-toc-num">03</span>
+              <span class="guide-toc-text">Joining class via Google Meet</span>
+            </li>
+            <li class="guide-toc-item">
+              <span class="guide-toc-num">04</span>
+              <span class="guide-toc-text">Accessing homework &amp; recordings</span>
+            </li>
+            <li class="guide-toc-item">
+              <span class="guide-toc-num">05</span>
+              <span class="guide-toc-text">Tracking billing &amp; grades</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ STEPS ═══════════════════ -->
+<section class="section-pad">
+  <div class="container">
+    <p class="section-label reveal">How it works</p>
+    <h2 class="display-lg reveal d1" style="max-width:30ch;">Five things to know before your first class</h2>
+    <p class="body-lg reveal d2" style="margin-top:14px;max-width:54ch;">
+      All classes are managed through Classcard &mdash; a simple platform where you can access schedules, homework, billing, and grades all in one place.
+    </p>
+
+    <div class="guide-steps">
+
+      <!-- Step 1: Member Pin -->
+      <div class="guide-step reveal">
+        <div class="guide-step-text">
+          <div class="step-eyebrow">
+            <div class="step-num-badge">01</div>
+            <span class="step-label-txt">Getting started</span>
+          </div>
+          <h3>Find your Member Pin on Classcard</h3>
+          <p>Your Member Pin is the number at the start of your child's name in Classcard. Students need it to load their personalised topics inside the Roblox game each class.</p>
+          <ul>
+            <li>Log in to <strong>classcard.net</strong> with your account</li>
+            <li>Your child's name will appear as <strong>"05 Name"</strong> &mdash; the number is the pin</li>
+            <li>Make sure your child knows their pin before each session</li>
+            <li>They enter it in Ottoworld to load the week's topics</li>
+          </ul>
+        </div>
+        <div class="guide-step-visual">
+          <div class="guide-screen">
+            <div class="gs-bar">
+              <div class="gs-dots"><span></span><span></span><span></span></div>
+              <div class="gs-address">classcard.net</div>
+            </div>
+            <div class="gs-body">
+              <div class="img-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Screenshot · Classcard — Member Pin
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Schedule -->
+      <div class="guide-step flip reveal">
+        <div class="guide-step-text">
+          <div class="step-eyebrow">
+            <div class="step-num-badge">02</div>
+            <span class="step-label-txt">Schedule</span>
+          </div>
+          <h3>Check your class schedule &amp; Google Meet link</h3>
+          <p>All upcoming sessions are listed in Classcard. The Google Meet link for your class is attached to each session &mdash; just click to join when class starts.</p>
+          <ul>
+            <li>Go to the <strong>Schedule</strong> tab in Classcard</li>
+            <li>Your upcoming class dates and times are listed there</li>
+            <li>The <strong>Google Meet link</strong> is attached to each session</li>
+            <li>Click it just before class starts &mdash; aim to join 2&ndash;3 minutes early</li>
+          </ul>
+        </div>
+        <div class="guide-step-visual">
+          <div class="guide-screen">
+            <div class="gs-bar">
+              <div class="gs-dots"><span></span><span></span><span></span></div>
+              <div class="gs-address">classcard.net</div>
+            </div>
+            <div class="gs-body">
+              <div class="img-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Screenshot · Classcard — Schedule tab
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Google Meet -->
+      <div class="guide-step reveal">
+        <div class="guide-step-text">
+          <div class="step-eyebrow">
+            <div class="step-num-badge">03</div>
+            <span class="step-label-txt">Joining class</span>
+          </div>
+          <h3>Join your class via Google Meet</h3>
+          <p>All Ottodot classes run live on Google Meet. Students can also access the Meet link from the <strong>Stream</strong> tab in Classcard if needed.</p>
+          <ul>
+            <li>Click <strong>Join</strong> next to your session in the Schedule tab</li>
+            <li>Alternatively, find the link under the <strong>Stream</strong> tab</li>
+            <li>Ensure your child has a stable connection and working microphone</li>
+            <li>Classes start on time &mdash; join 2&ndash;3 minutes early</li>
+          </ul>
+        </div>
+        <div class="guide-step-visual">
+          <div class="guide-screen">
+            <div class="gs-bar">
+              <div class="gs-dots"><span></span><span></span><span></span></div>
+              <div class="gs-address">meet.google.com</div>
+            </div>
+            <div class="gs-body">
+              <div class="img-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Screenshot · Google Meet — Join screen
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Homework -->
+      <div class="guide-step flip reveal">
+        <div class="guide-step-text">
+          <div class="step-eyebrow">
+            <div class="step-num-badge">04</div>
+            <span class="step-label-txt">Homework</span>
+          </div>
+          <h3>Access homework &amp; class recordings</h3>
+          <p>After each class, homework and revision notes are posted in Classcard. Class recordings are also saved there so your child can re-watch lessons any time.</p>
+          <ul>
+            <li>Go to the <strong>Classwork</strong> tab in Classcard</li>
+            <li>New homework appears after each session</li>
+            <li>Class recordings are saved under the same tab</li>
+            <li>Students submit completed work directly through Classcard</li>
+          </ul>
+        </div>
+        <div class="guide-step-visual">
+          <div class="guide-screen">
+            <div class="gs-bar">
+              <div class="gs-dots"><span></span><span></span><span></span></div>
+              <div class="gs-address">classcard.net</div>
+            </div>
+            <div class="gs-body">
+              <div class="img-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Screenshot · Classcard — Classwork tab
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Billing & Grades -->
+      <div class="guide-step reveal">
+        <div class="guide-step-text">
+          <div class="step-eyebrow">
+            <div class="step-num-badge">05</div>
+            <span class="step-label-txt">Billing &amp; progress</span>
+          </div>
+          <h3>Track billing, grades &amp; progress</h3>
+          <p>Classcard gives you a full view of your billing history and your child's grades. Weekly progress reports are also sent via WhatsApp after each class.</p>
+          <ul>
+            <li>Find billing transactions under the <strong>Billing</strong> tab</li>
+            <li>Grade summaries appear under the <strong>Grades</strong> tab</li>
+            <li>Weekly progress reports are sent via WhatsApp after class</li>
+            <li>Contact us anytime on WhatsApp with questions</li>
+          </ul>
+        </div>
+        <div class="guide-step-visual">
+          <div class="guide-screen">
+            <div class="gs-bar">
+              <div class="gs-dots"><span></span><span></span><span></span></div>
+              <div class="gs-address">classcard.net</div>
+            </div>
+            <div class="gs-body">
+              <div class="img-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Screenshot · Classcard — Grades &amp; Billing
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CTA ═══════════════════ -->
+<section class="section-pad bg-alt">
+  <div class="container">
+    <div style="max-width:600px;margin:0 auto;text-align:center;" class="reveal">
+      <p class="section-label">Need help?</p>
+      <h2 class="display-lg" style="margin-bottom:16px;">Still have questions?</h2>
+      <p class="body-lg" style="margin-bottom:28px;">Message us on WhatsApp and we'll walk you through everything &mdash; usually within the hour.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/6587532961" class="btn-primary" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Message us on WhatsApp
+        </a>
+        <a href="students-guide.html" class="btn-outline">View Student's Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="background:var(--bg-alt);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="ottodot-logo.png" alt="Ottodot" style="height:28px;width:auto;" />
+        <p class="footer-desc">Online primary Math and Science tuition for Singapore students P1&ndash;P6. Game-based learning through Roblox. As seen on CNA.</p>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:8px;">
+          <a href="tel:87532961" style="font-size:0.82rem;font-weight:600;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12.1 19.79 19.79 0 0 1 1.61 3.56 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>8753 2961</a>
+          <span style="color:var(--border);">&middot;</span>
+          <a href="mailto:info@ottodot.com" style="font-size:0.82rem;font-weight:600;color:var(--muted);text-decoration:none;">info@ottodot.com</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Classes</div>
+        <nav class="footer-links">
+          <a href="lower-primary-math.html">Lower Primary Math</a>
+          <a href="lower-primary-science.html">Lower Primary Science</a>
+          <a href="upper-primary-math.html">Upper Primary Math</a>
+          <a href="upper-primary-science.html">Upper Primary Science</a>
+          <a href="holiday-programmes.html">Holiday Programmes</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Guides</div>
+        <nav class="footer-links">
+          <a href="class-guide.html">Class Guide</a>
+          <a href="students-guide.html">Student's Guide</a>
+          <a href="https://resource-hub.ottodot.com/" target="_blank" rel="noopener noreferrer">Resource Hub</a>
+          <a href="https://www.ottodot.com/about-us" target="_blank" rel="noopener noreferrer">About Us</a>
+          <a href="https://www.ottodot.com/teach" target="_blank" rel="noopener noreferrer">Teach with Us</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-col-title">Roblox</div>
+        <nav class="footer-links">
+          <a href="https://www.ottodot.com/science-games" target="_blank" rel="noopener noreferrer">Science Games</a>
+          <a href="https://www.ottodot.com/math-games" target="_blank" rel="noopener noreferrer">Math Games</a>
+          <a href="holiday-programmes.html">Holiday Programmes</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Ottodot Pte Ltd. All rights reserved. Singapore.</span>
+      <div class="footer-legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const ro = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    const isOpen = burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen);
+    mobileMenu.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  function closeMenu() {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+    mobileMenu.setAttribute('aria-hidden', true);
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.mob-nav-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      const sub = document.getElementById(targetId);
+      const isOpen = btn.classList.toggle('open');
+      sub.classList.toggle('open', isOpen);
+    });
+  });
+</script>
+</body>
+</html>
